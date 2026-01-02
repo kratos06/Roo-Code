@@ -142,6 +142,14 @@ export class McpHub {
 		this.setupWorkspaceFoldersWatcher()
 		this.initializeGlobalMcpServers()
 		this.initializeProjectMcpServers()
+
+		// Listen for workspace trust changes to enable project MCP servers
+		this.disposables.push(
+			vscode.workspace.onDidGrantWorkspaceTrust(async () => {
+				await this.initializeProjectMcpServers()
+				await this.watchProjectMcpFile()
+			}),
+		)
 	}
 	/**
 	 * Registers a client (e.g., ClineProvider) using this hub.
@@ -317,6 +325,11 @@ export class McpHub {
 	private async watchProjectMcpFile(): Promise<void> {
 		// Skip if test environment is detected or VSCode APIs are not available
 		if (process.env.NODE_ENV === "test" || !vscode.workspace.createFileSystemWatcher) {
+			return
+		}
+
+		// Security: Do not watch project MCP files in untrusted workspaces
+		if (!vscode.workspace.isTrusted) {
 			return
 		}
 
@@ -531,6 +544,11 @@ export class McpHub {
 
 	// Get project-level MCP configuration path
 	private async getProjectMcpPath(): Promise<string | null> {
+		// Security: Do not access project MCP files in untrusted workspaces
+		if (!vscode.workspace.isTrusted) {
+			return null
+		}
+
 		if (!vscode.workspace.workspaceFolders?.length) {
 			return null
 		}
@@ -549,6 +567,10 @@ export class McpHub {
 
 	// Initialize project-level MCP servers
 	private async initializeProjectMcpServers(): Promise<void> {
+		// Security: Do not initialize project MCP servers in untrusted workspaces
+		if (!vscode.workspace.isTrusted) {
+			return
+		}
 		await this.initializeMcpServers("project")
 	}
 

@@ -101,6 +101,7 @@ export async function executeRipgrepForFiles(
 		"!**/out/**",
 		"-g",
 		"!**/dist/**",
+		"--",
 		workspacePath,
 	]
 

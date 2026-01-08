@@ -216,10 +216,11 @@ function buildRipgrepArgs(dirPath: string, recursive: boolean): string[] {
 	// Base arguments to list files
 	const args = ["--files", "--hidden", "--follow"]
 
+	// Use -- to signal end of options and prevent directory path from being interpreted as a flag
 	if (recursive) {
-		return [...args, ...buildRecursiveArgs(dirPath), dirPath]
+		return [...args, ...buildRecursiveArgs(dirPath), "--", dirPath]
 	} else {
-		return [...args, ...buildNonRecursiveArgs(), dirPath]
+		return [...args, ...buildNonRecursiveArgs(), "--", dirPath]
 	}
 }
 

@@ -150,7 +150,8 @@ export async function regexSearchFiles(
 		throw new Error("Could not find ripgrep binary")
 	}
 
-	const args = ["--json", "-e", regex, "--glob", filePattern || "*", "--context", "1", directoryPath]
+	// Use -- to signal end of options and prevent directory path from being interpreted as a flag
+	const args = ["--json", "-e", regex, "--glob", filePattern || "*", "--context", "1", "--", directoryPath]
 
 	let output: string
 	try {

@@ -54,6 +54,7 @@ export const workspace = {
 		writeFile: () => Promise.resolve(),
 		stat: () => Promise.resolve({ type: 1, ctime: 0, mtime: 0, size: 0 }),
 	},
+	isTrusted: true,
 }
 
 export const window = {

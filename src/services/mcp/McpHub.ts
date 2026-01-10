@@ -320,6 +320,11 @@ export class McpHub {
 			return
 		}
 
+		// Security: Don't load project MCP settings if workspace is not trusted
+		if (!vscode.workspace.isTrusted) {
+			return
+		}
+
 		// Clean up existing project MCP watcher if it exists
 		if (this.projectMcpWatcher) {
 			this.projectMcpWatcher.dispose()
@@ -361,6 +366,11 @@ export class McpHub {
 
 	private async updateProjectMcpServers(): Promise<void> {
 		try {
+			// Security: Don't load project MCP settings if workspace is not trusted
+			if (!vscode.workspace.isTrusted) {
+				return
+			}
+
 			const projectMcpPath = await this.getProjectMcpPath()
 			if (!projectMcpPath) return
 

@@ -1,0 +1,4 @@
+## 2025-05-22 - Command Injection in Git Utils
+**Vulnerability:** The `src/utils/git.ts` file was using `child_process.exec` to run git commands. User inputs (like search queries or commit hashes) were interpolated directly into the command string. This allowed for command injection if a malicious input (e.g., `"; rm -rf /; "`) was provided.
+**Learning:** Even simple CLI tools like `git` can be vectors for command injection if inputs are not sanitized or isolated. Using `exec` invokes a shell, which interprets shell metacharacters.
+**Prevention:** Use `child_process.execFile` (or `spawn`) instead of `exec`. `execFile` executes the binary directly and accepts arguments as an array, bypassing the shell and preventing the interpretation of metacharacters. Always pass arguments as an array.

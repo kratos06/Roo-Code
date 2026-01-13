@@ -1,0 +1,4 @@
+## 2024-05-23 - [Git Command Injection]
+**Vulnerability:** The `src/utils/git.ts` file used `child_process.exec` with concatenated strings to execute git commands. This allowed potential command injection if the user-controlled input (e.g., search query) contained shell metacharacters.
+**Learning:** `exec` spawns a shell, which interprets the command string. Concatenating user input into this string is inherently dangerous. `execFile` spawns the executable directly without a shell, preventing shell injection. Also learned that when using `execFile`, arguments should not be quoted as if they were in a shell (e.g., use `--format=` not `--format=""`).
+**Prevention:** Always use `execFile` or `spawn` with an array of arguments for executing external commands. Avoid `exec` unless absolutely necessary (and even then, sanitize heavily, but really just don't use it).

@@ -52,7 +52,11 @@ vi.mock("vscode", () => ({
 		}),
 		onDidSaveTextDocument: vi.fn(),
 		onDidChangeWorkspaceFolders: vi.fn(),
+		onDidGrantWorkspaceTrust: vi.fn().mockReturnValue({
+			dispose: vi.fn(),
+		}),
 		workspaceFolders: [],
+		isTrusted: true,
 	},
 	window: {
 		showErrorMessage: vi.fn(),

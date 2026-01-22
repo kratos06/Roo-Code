@@ -1,0 +1,4 @@
+## 2026-01-22 - [Critical RCE via Workspace MCP Config]
+**Vulnerability:** The `McpHub` service was automatically loading and executing project-specific MCP server configurations (`.roo/mcp.json`) from the workspace root without checking if the workspace is trusted. This allowed malicious repositories to execute arbitrary commands (RCE) via `stdio` transport servers immediately upon opening the workspace.
+**Learning:** VS Code extensions must explicitly check `vscode.workspace.isTrusted` before loading configuration or executing code from the workspace. Automated process spawning based on workspace files is a high-risk pattern.
+**Prevention:** Always wrap workspace-dependent initialization logic in `if (vscode.workspace.isTrusted)` checks. Listen to `vscode.workspace.onDidGrantWorkspaceTrust` to handle the transition from restricted to trusted mode.

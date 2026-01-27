@@ -1,0 +1,4 @@
+## 2026-01-27 - Command Injection in Git Utilities
+**Vulnerability:** The application was using `child_process.exec` to run Git commands, concatenating user input (like search queries and commit hashes) directly into the shell command string. This allowed for command injection vulnerabilities where a malicious user could execute arbitrary commands by injecting shell metacharacters.
+**Learning:** `exec` spawns a shell, making it susceptible to injection if arguments are not perfectly sanitized. `execFile` executes the file directly without a shell, and accepts arguments as an array, automatically handling escaping and preventing injection.
+**Prevention:** Always use `execFile` (or `spawn`) with an array of arguments instead of `exec` with a command string when handling external commands, especially when user input is involved. If `exec` is absolutely necessary, use a robust escaping library, but `execFile` is preferred.

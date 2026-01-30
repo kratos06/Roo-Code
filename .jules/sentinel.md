@@ -1,0 +1,4 @@
+## 2025-05-23 - Argument Injection in Ripgrep/Child Process
+**Vulnerability:** Argument Injection (specifically Option Injection) in `child_process.spawn` calls where user-controlled directory paths were passed as arguments without the `--` separator. This allowed directory names starting with `-` (e.g., `-dash`) to be interpreted as flags by `ripgrep` or other binaries.
+**Learning:** Even when using `child_process.spawn` (which avoids shell injection), passing user input as arguments to CLI tools can still be dangerous if the tool supports flag parsing and the input starts with `-`.
+**Prevention:** Always use the `--` separator before positional arguments (like file paths) when invoking CLI tools, to explicitly signal the end of options and treat subsequent arguments as positional values.
